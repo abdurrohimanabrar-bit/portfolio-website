@@ -1,8 +1,14 @@
-# Abdur Rahman Arafat — Portfolio
+# Abdur Rahman Arafat — Portfolio Website
+
+## 🌐 [OPEN THE LIVE WEBSITE](https://abdurrohimanabrar-bit.github.io/portfolio-website/)
+
+**Website address:** https://abdurrohimanabrar-bit.github.io/portfolio-website/
+
+This GitHub repository shows the website's source files. To see the designed portfolio, open the **live website** link above. If an older page appears, refresh the website tab.
+
+---
 
 Source for Abdur Rahman Arafat's graphic design and 3D portfolio.
-
-**View the portfolio:** [GitHub Pages preview](https://abdurrohimanabrar-bit.github.io/portfolio-website/)
 
 The GitHub Pages version is a static public preview of the design. It includes the portrait, sections, software logos, and interface animations. The contact button opens the owner's GitHub profile. The owner-only admin panel, project uploads, contact messages, and content changes are available only on the [original hosted site](https://abdur-rahman-arafat-portfolio.md-rabiul-is-4509.chatgpt.site/); admin changes there do not automatically update the GitHub Pages preview.
 
