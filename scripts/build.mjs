@@ -1,0 +1,30 @@
+import {readFile,writeFile,mkdir,cp,rm,readdir} from "node:fs/promises";
+import {resolve} from "node:path";
+import {createHash} from "node:crypto";
+const root=resolve(import.meta.dirname,".."),output=resolve(root,"dist");
+await rm(output,{recursive:true,force:true});
+await mkdir(resolve(output,"server"),{recursive:true});
+await mkdir(resolve(output,".openai"),{recursive:true});
+const files=["site.html","admin.html","site.css","site.js","admin.js","project.html","project.js"];
+const values=await Promise.all(files.map(name=>readFile(resolve(root,"worker",name),"utf8")));
+for(const i of [0,1,5])values[i]=values[i].replace("<head>","<head><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">").replace('content="#0b0e0d"','content="#080f1e"');
+values[2]+="\n"+await readFile(resolve(root,"worker","enhancements.css"),"utf8");
+values[2]+="\n"+await readFile(resolve(root,"worker","blue-theme.css"),"utf8");
+values[2]+="\n"+await readFile(resolve(root,"worker","hero-refine.css"),"utf8");
+values[3]+="\n"+await readFile(resolve(root,"worker","enhancements.js"),"utf8");
+values[3]+="\n"+await readFile(resolve(root,"worker","tool-cards.js"),"utf8");
+for(const [url,value] of [["site.css",values[2]],["site.js",values[3]],["admin.js",values[4]],["project.js",values[6]]]){
+  const version=createHash("sha256").update(value).digest("hex").slice(0,10);
+  for(const i of [0,1,5])values[i]=values[i].replaceAll('"/'+url+'"','"/'+url+'?v='+version+'"');
+}
+const photo=await readFile(resolve(root,"worker","portrait.jpg"));
+const clearPhoto=await readFile(resolve(root,"worker","portrait-clear.png"));
+const names=["SITE_HTML","ADMIN_HTML","SITE_CSS","SITE_JS","ADMIN_JS","PROJECT_HTML","PROJECT_JS"];
+const logoNames=await readdir(resolve(root,"worker","logos"));
+const logos=Object.fromEntries(await Promise.all(logoNames.filter(name=>/\.(svg|png)$/.test(name)).map(async name=>[name,(await readFile(resolve(root,"worker","logos",name))).toString("base64")])));
+const prelude=values.map((value,i)=>"const "+names[i]+" = "+JSON.stringify(value)+";").join("\n")+"\nconst PORTRAIT_BASE64 = "+JSON.stringify(photo.toString("base64"))+";\nconst PORTRAIT_CLEAR_BASE64 = "+JSON.stringify(clearPhoto.toString("base64"))+";\nconst LOGO_ASSETS = "+JSON.stringify(logos)+";\n";
+const source=await readFile(resolve(root,"worker","index.js"),"utf8");
+await writeFile(resolve(output,"server","index.js"),prelude+source);
+await cp(resolve(root,".openai","hosting.json"),resolve(output,".openai","hosting.json"));
+await cp(resolve(root,"drizzle"),resolve(output,"drizzle"),{recursive:true});
+console.log("Built "+output);

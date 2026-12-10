@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0e0d">
+  <title>Project — Abdur Rahman Arafat</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body class="detail-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header detail-header">
+    <a class="brand" href="/">ARAFAT<span class="brand-dot">●</span></a>
+    <nav aria-label="Primary">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#work" class="active">Work</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="detail-main">
+    <a class="detail-back" href="/#work">← All projects</a>
+    <p class="detail-kicker" id="detail-category">SELECTED WORK</p>
+    <h1 id="detail-title">Loading project...</h1>
+    <button id="detail-cover-button" class="detail-cover-button" type="button" aria-label="Expand project image" hidden>
+      <img id="detail-cover" alt="">
+      <span>VIEW IMAGE ↗</span>
+    </button>
+    <div class="detail-layout">
+      <div>
+        <p class="micro-label">THE PROJECT</p>
+        <p id="detail-description" class="detail-description"></p>
+      </div>
+      <aside class="detail-meta">
+        <div><span>SOFTWARE</span><div id="detail-tools"></div></div>
+        <div><span>ADDED</span><strong id="detail-date"></strong></div>
+      </aside>
+    </div>
+    <a class="button-secondary" href="/#work">Back to selected work</a>
+  </main>
+  <dialog id="image-viewer" class="image-viewer"><button type="button" id="viewer-close" aria-label="Close image">✕</button><img id="viewer-image" alt=""></dialog>
+  <footer class="site-footer"><div><strong>ARAFAT<span>●</span></strong><p>Independent graphic designer and 3D creative.</p></div><div><p>© 2026 Abdur Rahman Arafat</p><a href="/#contact">Get in touch</a></div></footer>
+  <script src="/project.js" defer></script>
+</body>
+</html>

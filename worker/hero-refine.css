@@ -1,0 +1,40 @@
+/* Editorial first screen and clear, full-colour portrait. */
+.hero{background:radial-gradient(ellipse 45% 65% at 77% 52%,#1a3764 0%,#0f2345 40%,#080f1e 79%)}
+.hero:before{background:radial-gradient(circle at 73% 50%,rgba(47,117,228,.3),transparent 28%),radial-gradient(circle at 91% 19%,rgba(119,132,246,.2),transparent 30%),radial-gradient(circle at 27% 90%,rgba(36,113,223,.16),transparent 30%);filter:blur(55px)}
+.hero-inner{isolation:isolate}
+.hero-inner:after{content:'A';position:absolute;right:-3.5%;top:3%;z-index:0;font:900 clamp(25rem,44vw,47rem)/1 'Barlow Condensed',Impact,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(151,198,255,.13);letter-spacing:-.12em;pointer-events:none;transform:rotate(-9deg)}
+.hero-copy{z-index:4}
+.hero-prefix{display:flex;align-items:center;gap:13px;color:#d2e4fb}
+.hero-prefix:before{content:'';display:block;width:36px;height:2px;background:linear-gradient(90deg,#50a9ff,#b2d8ff);box-shadow:0 0 14px rgba(95,176,255,.65)}
+.hero h1{font-weight:800;letter-spacing:-.038em;line-height:.85;text-shadow:0 14px 42px rgba(0,0,0,.24)}
+.hero h1 em{background:linear-gradient(108deg,#d7efff 0%,#8dd0ff 28%,#4c9df4 62%,#aaa5ff 100%);background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 9px 18px rgba(38,111,221,.17))}
+.hero h1:after{content:'';display:block;width:94px;height:3px;margin-top:25px;background:linear-gradient(90deg,#61b8ff,#9baaff);box-shadow:0 0 18px rgba(96,180,255,.6)}
+.section h2 em,.admin-heading h1 em{background:linear-gradient(110deg,#e0efff,#8ac6ff 41%,#548ef5 72%,#b7afff);background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-role{font-weight:800;letter-spacing:-.045em}
+.hero-intro{max-width:410px;color:#bacde6;font-size:1rem;line-height:1.75}
+.hero-stats{border-left:1px solid rgba(141,191,255,.23);padding-left:30px}
+.hero-stats>div{gap:11px}
+.hero-stats strong{background:linear-gradient(180deg,#f5fbff,#9ed0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.portrait-wrap{z-index:2;height:660px;overflow:visible}
+.portrait-wrap:before{z-index:0;left:-6%;top:16%;bottom:auto;width:112%;height:76%;border:1px solid rgba(128,190,255,.29);background:radial-gradient(circle at 50% 48%,rgba(72,139,252,.31),rgba(38,88,192,.16) 48%,transparent 73%);box-shadow:0 0 0 32px rgba(85,144,243,.035),0 0 0 73px rgba(85,144,243,.026),0 0 110px rgba(58,125,247,.18);animation:glow-breathe 8s ease-in-out infinite alternate}
+.portrait-wrap:after{z-index:0;inset:10% -7% 6%;border-radius:50%;box-shadow:0 0 115px rgba(53,128,255,.2);pointer-events:none}
+.portrait-orbit{position:absolute;z-index:0;inset:12% -17% 8%;border:1px dashed rgba(139,199,255,.24);border-radius:50%;transform:rotate(-18deg);animation:portrait-orbit 35s linear infinite;pointer-events:none}
+.portrait-orbit:before,.portrait-orbit:after{content:'';position:absolute;width:7px;height:7px;border-radius:50%;background:#92ceff;box-shadow:0 0 20px #66afff}
+.portrait-orbit:before{top:7%;left:22%}.portrait-orbit:after{right:8%;bottom:23%;width:4px;height:4px}
+@keyframes portrait-orbit{to{transform:rotate(342deg)}}
+.portrait-wrap img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;object-position:center top;mix-blend-mode:normal;mask-image:none;border-radius:0;filter:drop-shadow(0 20px 30px rgba(0,8,30,.35));transform:scale(1.05);transform-origin:center bottom;transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s}
+.portrait-wrap:hover img{transform:translateY(-5px) scale(1.075);filter:drop-shadow(0 28px 35px rgba(0,8,30,.42))}
+.portrait-frame{position:absolute;z-index:3;inset:10% -8% 4%;pointer-events:none;color:#bbdaf8;font-size:.64rem;font-weight:800;letter-spacing:.18em}
+.portrait-frame:before,.portrait-frame:after{content:'';position:absolute;width:43px;height:43px;border-color:rgba(165,208,255,.58);border-style:solid;opacity:.75}
+.portrait-frame:before{top:0;left:0;border-width:1px 0 0 1px}.portrait-frame:after{right:0;bottom:0;border-width:0 1px 1px 0}
+.portrait-frame span{position:absolute;display:block;padding:7px 10px;background:rgba(6,20,47,.54);backdrop-filter:blur(12px);border:1px solid rgba(142,192,255,.18)}
+.portrait-frame span:first-child{top:-15px;left:57px}.portrait-frame span:last-child{display:none}
+.portrait-tag{z-index:4;bottom:30px;right:-26px;display:flex;align-items:center;gap:19px;padding:13px 15px;border:1px solid rgba(165,212,255,.37);background:rgba(14,37,75,.88);backdrop-filter:blur(18px);color:#e7f4ff;transform:none;letter-spacing:.13em;box-shadow:0 18px 38px rgba(0,14,42,.28)}
+.portrait-tag b{display:grid;place-items:center;width:27px;height:27px;background:linear-gradient(130deg,#a7dbff,#6a9dff);color:#09213f;font-size:1rem}
+.hero-foot{color:#8ca9cc}
+@media(max-width:1100px){.portrait-wrap{height:590px}.hero-inner:after{right:-8%;top:13%}.hero-stats{border:0;padding-left:0}}
+@media(max-width:760px){.hero-inner:after{font-size:25rem;right:-14%;top:34%}.hero h1{font-size:clamp(4.4rem,17vw,7rem)}.hero h1:after{width:64px;margin-top:19px}.portrait-wrap{height:430px;width:min(100%,430px);margin:20px auto -10px}.portrait-wrap img{transform:scale(1.02)}.portrait-wrap:hover img{transform:scale(1.04)}.portrait-frame{inset:9% 0 8%}.portrait-frame span:first-child{left:24px}.portrait-frame span:last-child{right:25px}.portrait-tag{right:0;bottom:5px;font-size:.64rem}.hero-stats{gap:22px}}
+@media(max-width:420px){.portrait-wrap{height:385px}.portrait-frame span{font-size:.5rem}.portrait-frame span:last-child{display:none}.hero h1{font-size:3.4rem}}
+@media(max-width:760px){.hero-copy{display:contents}.hero-copy>.eyebrow{order:1}.hero-copy>.hero-prefix{order:2;margin:22px 0 10px}.hero-copy>h1{order:3;position:relative;z-index:4}.hero-inner>.portrait-wrap{order:4;height:350px;margin:-4px auto 24px}.hero-copy>.hero-bottom{order:5;position:relative;z-index:4;margin-top:0}.portrait-frame span:first-child{top:-9px}.float-layer{display:none}}
+@media(max-width:420px){.hero-inner>.portrait-wrap{height:345px}}
+@media(prefers-reduced-motion:reduce){.portrait-orbit,.portrait-wrap:before{animation:none}.portrait-wrap img{transition:none}}
