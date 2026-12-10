@@ -138,5 +138,8 @@ input:focus,textarea:focus{border-color:#84c6ff;box-shadow:0 8px 18px -17px rgba
   .floating-tool:nth-child(2){left:auto;right:7%;top:76%}
   .floating-tool:nth-child(6){left:4%;top:39%}
 }
+@media(min-width:761px) and (max-width:1800px){
+  .floating-tool:nth-child(1),.floating-tool:nth-child(2),.floating-tool:nth-child(6){display:none}
+}
 
 .pages-contact{padding:clamp(2rem,5vw,4rem);border:1px solid rgba(116,171,255,.3);border-radius:22px;background:linear-gradient(135deg,rgba(45,99,184,.2),rgba(10,22,49,.85));box-shadow:0 28px 80px rgba(0,0,0,.2)}.pages-contact>span{font-size:.75rem;letter-spacing:.2em;color:#86bcff}.pages-contact p{max-width:26rem;font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.25;color:#edf3ff}.pages-contact .button-primary{display:inline-flex;margin-top:1rem}

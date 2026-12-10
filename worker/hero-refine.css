@@ -56,3 +56,6 @@
   .floating-tool:nth-child(2){left:auto;right:7%;top:76%}
   .floating-tool:nth-child(6){left:4%;top:39%}
 }
+@media(min-width:761px) and (max-width:1800px){
+  .floating-tool:nth-child(1),.floating-tool:nth-child(2),.floating-tool:nth-child(6){display:none}
+}
