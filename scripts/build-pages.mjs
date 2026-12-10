@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '..');
 const source = resolve(root, 'worker');
@@ -24,6 +25,9 @@ let js = (await Promise.all(['site.js', 'enhancements.js', 'tool-cards.js'].map(
 js = js.replace('loadContent();', '/* GitHub Pages uses the public profile already in index.html. */');
 js = js.replace(/byId\("contact-form"\)\.addEventListener\("submit",async e=>\{[\s\S]*?\n\}\);/, '');
 js = js.replaceAll('"/logos/"', '"./logos/"').replaceAll("'/logos/'", "'./logos/'");
+const version = value => createHash('sha256').update(value).digest('hex').slice(0, 10);
+html = html.replace('./site.css"', `./site.css?v=${version(css)}"`)
+  .replace('./site.js"', `./site.js?v=${version(js)}"`);
 
 await writeFile(resolve(output, 'index.html'), html);
 await writeFile(resolve(output, 'site.css'), css);

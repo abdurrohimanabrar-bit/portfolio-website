@@ -121,4 +121,22 @@ input:focus,textarea:focus{border-color:#84c6ff;box-shadow:0 8px 18px -17px rgba
 @media(max-width:420px){.hero-inner>.portrait-wrap{height:345px}}
 @media(prefers-reduced-motion:reduce){.portrait-orbit,.portrait-wrap:before{animation:none}.portrait-wrap img{transition:none}}
 
+/* Keep the headline inside its grid column on wide displays. */
+@media(min-width:761px){
+  .hero-inner{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(1rem,3vw,3rem)}
+  .hero-copy{container-type:inline-size;min-width:0}
+  .hero h1{font-size:clamp(4.5rem,5vw,7.5rem);font-size:clamp(4.5rem,17cqw,9rem)}
+}
+
+/* A moving clipped gradient can leave text too dark at some animation frames. */
+.hero h1 em{background:linear-gradient(90deg,#e9f7ff 0%,#8ed0ff 48%,#8faeff 100%);background-size:100% 100%;animation:none;filter:none}
+.hero-stats strong{background:none;color:#e8f6ff;-webkit-text-fill-color:#e8f6ff;text-shadow:0 0 24px rgba(104,174,255,.2)}
+
+/* Decorative logos stay in the margins, away from the name and portrait. */
+@media(min-width:761px){
+  .floating-tool:nth-child(1){left:3%;top:74%}
+  .floating-tool:nth-child(2){left:auto;right:7%;top:76%}
+  .floating-tool:nth-child(6){left:4%;top:39%}
+}
+
 .pages-contact{padding:clamp(2rem,5vw,4rem);border:1px solid rgba(116,171,255,.3);border-radius:22px;background:linear-gradient(135deg,rgba(45,99,184,.2),rgba(10,22,49,.85));box-shadow:0 28px 80px rgba(0,0,0,.2)}.pages-contact>span{font-size:.75rem;letter-spacing:.2em;color:#86bcff}.pages-contact p{max-width:26rem;font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.25;color:#edf3ff}.pages-contact .button-primary{display:inline-flex;margin-top:1rem}

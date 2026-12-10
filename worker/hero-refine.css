@@ -38,3 +38,21 @@
 @media(max-width:760px){.hero-copy{display:contents}.hero-copy>.eyebrow{order:1}.hero-copy>.hero-prefix{order:2;margin:22px 0 10px}.hero-copy>h1{order:3;position:relative;z-index:4}.hero-inner>.portrait-wrap{order:4;height:350px;margin:-4px auto 24px}.hero-copy>.hero-bottom{order:5;position:relative;z-index:4;margin-top:0}.portrait-frame span:first-child{top:-9px}.float-layer{display:none}}
 @media(max-width:420px){.hero-inner>.portrait-wrap{height:345px}}
 @media(prefers-reduced-motion:reduce){.portrait-orbit,.portrait-wrap:before{animation:none}.portrait-wrap img{transition:none}}
+
+/* Keep the headline inside its grid column on wide displays. */
+@media(min-width:761px){
+  .hero-inner{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(1rem,3vw,3rem)}
+  .hero-copy{container-type:inline-size;min-width:0}
+  .hero h1{font-size:clamp(4.5rem,5vw,7.5rem);font-size:clamp(4.5rem,17cqw,9rem)}
+}
+
+/* A moving clipped gradient can leave text too dark at some animation frames. */
+.hero h1 em{background:linear-gradient(90deg,#e9f7ff 0%,#8ed0ff 48%,#8faeff 100%);background-size:100% 100%;animation:none;filter:none}
+.hero-stats strong{background:none;color:#e8f6ff;-webkit-text-fill-color:#e8f6ff;text-shadow:0 0 24px rgba(104,174,255,.2)}
+
+/* Decorative logos stay in the margins, away from the name and portrait. */
+@media(min-width:761px){
+  .floating-tool:nth-child(1){left:3%;top:74%}
+  .floating-tool:nth-child(2){left:auto;right:7%;top:76%}
+  .floating-tool:nth-child(6){left:4%;top:39%}
+}
