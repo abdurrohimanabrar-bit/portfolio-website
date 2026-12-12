@@ -129,7 +129,7 @@ input:focus,textarea:focus{border-color:#84c6ff;box-shadow:0 8px 18px -17px rgba
 }
 
 /* A moving clipped gradient can leave text too dark at some animation frames. */
-.hero h1 em{background:linear-gradient(90deg,#e9f7ff 0%,#8ed0ff 48%,#8faeff 100%);background-size:100% 100%;animation:none;filter:none}
+.hero h1 em{background:linear-gradient(90deg,#e9f7ff 0%,#8ed0ff 48%,#8faeff 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:none;filter:none}
 .hero-stats strong{background:none;color:#e8f6ff;-webkit-text-fill-color:#e8f6ff;text-shadow:0 0 24px rgba(104,174,255,.2)}
 
 /* Decorative logos stay in the margins, away from the name and portrait. */
